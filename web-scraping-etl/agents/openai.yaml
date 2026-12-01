@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Scraping e ETL"
+  short_description: "Projeta e revisa coleta web e ETL para RPAs"
+  default_prompt: "Use $web-scraping-etl para projetar ou revisar a coleta, a validação e a publicação de dados deste RPA."
