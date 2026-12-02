@@ -1,0 +1,4 @@
+interface:
+  display_name: "Presentation Director"
+  short_description: "Cria apresentações profissionais em HTML"
+  default_prompt: "Use $presentation-director para transformar estes dados em uma apresentação HTML profissional navegada pelas setas."

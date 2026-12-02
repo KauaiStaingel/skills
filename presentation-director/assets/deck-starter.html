@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentation Director — Starter</title>
+  <style>
+    :root {
+      --deck-width: 1600;
+      --deck-height: 900;
+      --deck-scale: 1;
+      --ink: #13231f;
+      --muted: #5e6c67;
+      --paper: #f3f0e8;
+      --surface: #e7e2d6;
+      --accent: #ff5c35;
+      --accent-2: #175b4c;
+      --line: rgba(19, 35, 31, 0.18);
+      --display: "Arial Narrow", "Aptos Display", "Helvetica Neue", Arial, sans-serif;
+      --body: "Aptos", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      color: var(--ink);
+      background: #090d0c;
+      font-family: var(--body);
+      font-synthesis: none;
+      text-rendering: geometricPrecision;
+    }
+
+    h1,
+    h2,
+    p,
+    figure {
+      margin: 0;
+    }
+
+    .viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .deck {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--deck-width) * 1px);
+      height: calc(var(--deck-height) * 1px);
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+      transform: translate(-50%, -50%) scale(var(--deck-scale));
+      transform-origin: center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      padding: 76px 96px 68px;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--paper);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px);
+      transition: opacity 180ms ease, transform 220ms ease;
+    }
+
+    .slide.is-active {
+      z-index: 1;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .slide::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 100%;
+      content: "";
+      background: var(--accent);
+    }
+
+    .slide__number {
+      position: absolute;
+      top: 44px;
+      right: 58px;
+      color: var(--muted);
+      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow {
+      color: var(--accent-2);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .display {
+      max-width: 1280px;
+      font-family: var(--display);
+      font-size: 108px;
+      font-stretch: condensed;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+    }
+
+    .display em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .lede {
+      max-width: 980px;
+      color: var(--muted);
+      font-size: 32px;
+      line-height: 1.35;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .cover {
+      grid-template-rows: auto 1fr auto;
+      gap: 38px;
+    }
+
+    .cover__body {
+      display: grid;
+      align-content: center;
+      gap: 34px;
+    }
+
+    .title {
+      max-width: 1180px;
+      font-family: var(--display);
+      font-size: 72px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-rows: auto 1fr auto;
+      column-gap: 80px;
+      row-gap: 44px;
+    }
+
+    .split .title {
+      grid-column: 1 / -1;
+    }
+
+    .principles {
+      display: grid;
+      align-content: start;
+      gap: 22px;
+    }
+
+    .principle {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 18px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .principle strong {
+      color: var(--accent);
+      font-size: 26px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .principle span {
+      font-size: 27px;
+      line-height: 1.25;
+    }
+
+    .statement-card {
+      display: grid;
+      min-height: 420px;
+      padding: 48px;
+      align-content: space-between;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .statement-card p:first-child {
+      max-width: 620px;
+      font-family: var(--display);
+      font-size: 62px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+    }
+
+    .statement-card p:last-child {
+      max-width: 540px;
+      color: rgba(243, 240, 232, 0.7);
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    .data-slide {
+      grid-template-rows: auto 1fr auto;
+      gap: 42px;
+    }
+
+    .data-layout {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 72px;
+      align-items: end;
+    }
+
+    .metric {
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric__value {
+      display: block;
+      color: var(--accent);
+      font-family: var(--display);
+      font-size: 150px;
+      font-weight: 700;
+      letter-spacing: -0.06em;
+      line-height: 0.9;
+    }
+
+    .metric__label {
+      display: block;
+      max-width: 430px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 28px;
+      line-height: 1.3;
+    }
+
+    .chart {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 420px;
+      gap: 28px;
+      align-items: end;
+      padding: 24px 0 42px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .bar {
+      position: relative;
+      height: var(--bar-size);
+      min-height: 40px;
+      background: var(--surface);
+    }
+
+    .bar--accent {
+      background: var(--accent-2);
+    }
+
+    .bar__value,
+    .bar__label {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .bar__value {
+      top: -42px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .bar__label {
+      bottom: -38px;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .source {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .progress {
+      position: fixed;
+      z-index: 5;
+      right: 24px;
+      bottom: 18px;
+      left: 24px;
+      height: 3px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateZ(0);
+    }
+
+    .progress__fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide,
+      .progress__fill {
+        transition: none;
+      }
+    }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: auto;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+      }
+
+      .viewport {
+        display: block;
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+      }
+
+      .deck {
+        position: static;
+        top: auto;
+        left: auto;
+        width: 1600px;
+        height: auto;
+        box-shadow: none;
+        transform: none;
+      }
+
+      .slide {
+        position: relative;
+        display: grid;
+        width: 1600px;
+        height: 900px;
+        break-after: page;
+        opacity: 1;
+        transform: none;
+      }
+
+      .progress,
+      .sr-only {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="viewport">
+    <div class="deck" aria-label="Apresentação demonstrativa">
+      <section class="slide cover is-active" aria-labelledby="slide-1-title" aria-hidden="false">
+        <span class="slide__number" aria-hidden="true">01</span>
+        <p class="eyebrow">Presentation Director · starter</p>
+        <div class="cover__body">
+          <h1 class="display" id="slide-1-title">Uma boa apresentação faz a ideia parecer <em>inevitável.</em></h1>
+          <p class="lede">Use este arquivo como estrutura técnica. Substitua o conteúdo demonstrativo e crie uma direção visual específica para cada história.</p>
+        </div>
+        <footer class="meta">
+          <span>Deck HTML · 16:9</span>
+          <span>Use somente as setas do teclado</span>
+        </footer>
+      </section>
+
+      <section class="slide split" aria-labelledby="slide-2-title" aria-hidden="true">
+        <span class="slide__number" aria-hidden="true">02</span>
+        <h2 class="title" id="slide-2-title">A história vem antes do layout — e cada elemento precisa provar a mensagem.</h2>
+        <div class="principles" aria-label="Três princípios">
+          <div class="principle"><strong>01</strong><span>Comece pela decisão ou transformação desejada.</span></div>
+          <div class="principle"><strong>02</strong><span>Escreva títulos que comuniquem conclusões.</span></div>
+          <div class="principle"><strong>03</strong><span>Use design para orientar atenção, não para decorar.</span></div>
+        </div>
+        <aside class="statement-card">
+          <p>Um slide, uma mensagem dominante.</p>
+          <p>Mais de um elemento pode existir, desde que todos sustentem a mesma conclusão.</p>
+        </aside>
+        <p class="source">Conteúdo demonstrativo — substitua pela narrativa do projeto.</p>
+      </section>
+
+      <section class="slide data-slide" aria-labelledby="slide-3-title" aria-hidden="true">
+        <span class="slide__number" aria-hidden="true">03</span>
+        <h2 class="title" id="slide-3-title">O destaque visual deve apontar para o insight, não competir com ele.</h2>
+        <div class="data-layout">
+          <div class="metric">
+            <span class="metric__value">4×</span>
+            <span class="metric__label">Exemplo de métrica com unidade, contexto e comparação explícitos.</span>
+          </div>
+          <figure class="chart" aria-label="Gráfico demonstrativo de quatro barras crescentes">
+            <div class="bar" style="--bar-size: 28%"><span class="bar__value">28</span><span class="bar__label">Etapa 1</span></div>
+            <div class="bar" style="--bar-size: 46%"><span class="bar__value">46</span><span class="bar__label">Etapa 2</span></div>
+            <div class="bar" style="--bar-size: 68%"><span class="bar__value">68</span><span class="bar__label">Etapa 3</span></div>
+            <div class="bar bar--accent" style="--bar-size: 92%"><span class="bar__value">92</span><span class="bar__label">Etapa 4</span></div>
+          </figure>
+        </div>
+        <p class="source">Fonte: dados fictícios usados somente para demonstrar composição. Substitua por dados reais e rastreáveis.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="progress" aria-hidden="true"><span class="progress__fill" id="progress-fill"></span></div>
+  <p class="sr-only" id="slide-status" aria-live="polite"></p>
+
+  <script>
+    (() => {
+      const deck = document.querySelector(".deck");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const progressFill = document.querySelector("#progress-fill");
+      const slideStatus = document.querySelector("#slide-status");
+      let current = 0;
+
+      function fitDeck() {
+        const scale = Math.min(
+          window.innerWidth / Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--deck-width")),
+          window.innerHeight / Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--deck-height"))
+        );
+        deck.style.setProperty("--deck-scale", String(scale));
+      }
+
+      function render() {
+        slides.forEach((slide, index) => {
+          const isActive = index === current;
+          slide.classList.toggle("is-active", isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+        });
+
+        const heading = slides[current].querySelector("h1, h2");
+        const title = heading ? heading.textContent.trim() : `Slide ${current + 1}`;
+        const progress = slides.length > 1 ? current / (slides.length - 1) : 1;
+        progressFill.style.transform = `scaleX(${progress})`;
+        slideStatus.textContent = `Slide ${current + 1} de ${slides.length}: ${title}`;
+      }
+
+      function goTo(index) {
+        const next = Math.max(0, Math.min(index, slides.length - 1));
+        if (next === current) return;
+        current = next;
+        render();
+      }
+
+      const keyDirections = {
+        ArrowRight: 1,
+        ArrowDown: 1,
+        ArrowLeft: -1,
+        ArrowUp: -1
+      };
+
+      window.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const direction = keyDirections[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        goTo(current + direction);
+      });
+
+      window.addEventListener("resize", fitDeck);
+      fitDeck();
+      render();
+    })();
+  </script>
+</body>
+</html>
