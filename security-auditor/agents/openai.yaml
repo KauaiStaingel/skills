@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Auditor"
+  short_description: "Auditoria de segurança baseada em evidências"
+  default_prompt: "Use $security-auditor para auditar este projeto, priorizar riscos reais e propor correções verificáveis."
