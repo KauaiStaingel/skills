@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowchart Designer"
+  short_description: "Cria fluxogramas vetoriais profissionais"
+  default_prompt: "Use $flowchart-designer para transformar este processo em um fluxograma vetorial profissional e legível."

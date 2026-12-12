@@ -1,0 +1,24 @@
+{
+  "title": "Atendimento de solicitação",
+  "description": "Fluxo de triagem, complementação e resolução de uma solicitação.",
+  "direction": "TB",
+  "meta": "Exemplo editável • Fonte: processo fornecido",
+  "nodes": [
+    {"id": "start", "type": "start", "label": "Solicitação recebida", "row": 0, "col": 1},
+    {"id": "validate", "type": "process", "label": "Validar solicitação", "row": 1, "col": 1},
+    {"id": "complete", "type": "decision", "label": "A solicitação está completa?", "row": 2, "col": 1},
+    {"id": "request", "type": "input", "label": "Solicitar dados adicionais", "row": 3, "col": 0},
+    {"id": "resolve", "type": "subprocess", "label": "Analisar e resolver", "row": 3, "col": 2},
+    {"id": "record", "type": "database", "label": "Registrar resultado", "row": 4, "col": 2},
+    {"id": "end", "type": "end", "label": "Solicitação encerrada", "row": 5, "col": 2}
+  ],
+  "edges": [
+    {"from": "start", "to": "validate"},
+    {"from": "validate", "to": "complete"},
+    {"from": "complete", "to": "request", "label": "Não", "kind": "negative"},
+    {"from": "request", "to": "validate", "label": "Dados recebidos", "kind": "return"},
+    {"from": "complete", "to": "resolve", "label": "Sim", "kind": "positive"},
+    {"from": "resolve", "to": "record"},
+    {"from": "record", "to": "end"}
+  ]
+}
