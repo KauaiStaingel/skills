@@ -1,4 +1,4 @@
 interface:
   display_name: "QA Engineer"
-  short_description: "Planeja, executa e melhora QA baseado em risco"
-  default_prompt: "Use $qa-engineer para avaliar este sistema e criar uma estratégia de testes baseada em risco."
+  short_description: "Seleciona métodos e conduz QA baseado em risco"
+  default_prompt: "Use $qa-engineer para avaliar este sistema, selecionar os métodos adequados e criar uma estratégia de testes baseada em risco."

@@ -2,18 +2,16 @@
 
 Leia este guia ao criar casos, selecionar técnicas, decidir o nível ou implementar automação.
 
-## Derivar casos de forma sistemática
+## Selecionar e instanciar métodos
 
-Combine técnicas conforme o risco:
+Use [seleção de métodos](method-selection.md) para partir do risco e [métodos funcionais, estruturais e generativos](functional-structural-generative-methods.md) ou [métodos de sistema e especializados](system-specialized-methods.md) para aplicar a técnica. Não confunda:
 
-- **particionamento de equivalência:** um representante válido e inválido por classe de comportamento;
-- **valores-limite:** imediatamente abaixo, no e acima do limite; inclua vazio, zero, máximo e overflow quando relevantes;
-- **tabelas de decisão:** combinações de condições e ações para regras com múltiplos fatores;
-- **transição de estados:** estados válidos, eventos, guardas, transições proibidas e retomada;
-- **pairwise/combinatória:** reduza combinações de configuração sem alegar cobertura exaustiva;
-- **baseada em propriedades:** invariantes, round-trip, idempotência, monotonicidade, conservação e relações metamórficas;
-- **baseada em experiência:** error guessing, histórico de incidentes, checklists focados e exploração;
-- **estrutural:** ramos e caminhos como sinal de áreas não exercitadas, não substituto de requisitos.
+- **nível:** onde o teste observa o sistema, como unidade, integração ou E2E;
+- **técnica:** como os casos são derivados, como limites, tabela de decisão ou propriedades;
+- **objetivo:** que qualidade ou risco é avaliado, como regressão, desempenho ou acessibilidade;
+- **execução:** manual, automatizada, contínua, agendada ou em produção.
+
+Um teste pode combinar as quatro dimensões: por exemplo, teste de integração automatizado, derivado por transição de estados, com objetivo de resiliência.
 
 Para cada caso, declare intenção, precondições mínimas, ação, oracle e cleanup. Um nome deve explicar o comportamento e a condição, não apenas o método chamado.
 
@@ -102,3 +100,16 @@ Teste carga e caos com guardrails: alvo, janela, taxa, duração, volume, condi�
 - Separe setup caro compartilhável de estado mutável por caso.
 - Registre seed para testes aleatórios e reduza o contraexemplo quando houver falha.
 - Exclua teste redundante quando outro nível oferece a mesma confiança com menor custo; preserve o teste superior quando ele prova integração adicional.
+
+## Revisar a força do portfólio
+
+Antes de adicionar mais casos, pergunte:
+
+- Há uma classe de defeito importante sem método capaz de revelá-la?
+- O oracle é independente ou apenas repete a implementação?
+- Um caso superior pode virar propriedade, modelo, contrato ou teste de componente mais diagnóstico?
+- Os métodos cobrem exemplos concretos e comportamento geral?
+- Há evidência negativa, falhas parciais, recuperação e interações entre fatores?
+- O custo de execução e manutenção é proporcional ao risco reduzido?
+
+Prefira diversidade de mecanismos de detecção a grande volume de casos quase idênticos.

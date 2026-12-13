@@ -1,6 +1,6 @@
 ---
 name: qa-engineer
-description: Planejar, implementar, revisar, executar e melhorar QA e testes de sistemas, aplicações, APIs, dados e pipelines. Use para estratégia ou plano de testes, análise de risco e cobertura, criação ou correção de testes automatizados, testes exploratórios, critérios de aceite, triagem de defeitos, qualidade não funcional e decisão de release. Não ativar para revisão geral sem objetivo de qualidade nem tratar teste de segurança ativo, carga em ambiente compartilhado ou alteração de produção como implicitamente autorizados.
+description: Planejar, selecionar métodos, implementar, revisar, executar e melhorar QA e testes de sistemas, aplicações, APIs, dados, IA e pipelines. Use para estratégia ou plano de testes, análise de risco e cobertura, desenho de casos, criação ou correção de testes automatizados, testes exploratórios, critérios de aceite, triagem de defeitos, qualidade não funcional e decisão de release. Não ativar para revisão geral sem objetivo de qualidade nem tratar teste de segurança ativo, carga em ambiente compartilhado ou alteração de produção como implicitamente autorizados.
 ---
 
 # QA Engineer
@@ -63,6 +63,16 @@ Prefira testar cada risco no nível mais baixo que ainda preserve o comportament
 - **não funcional:** segurança, desempenho, acessibilidade, confiabilidade, compatibilidade, instalação, recuperação e observabilidade conforme o contexto.
 
 Não imponha percentuais universais entre camadas. Use tempo de feedback, poder de diagnóstico, fidelidade, custo e risco para definir a combinação. Leia [desenho e automação de testes](references/test-design-and-automation.md) ao criar casos, escolher técnicas ou implementar testes.
+
+Carregue somente o catálogo pertinente:
+
+| Necessidade | Referência |
+|---|---|
+| Escolher entre técnicas ou combinar métodos para um risco | [seleção de métodos](references/method-selection.md) |
+| Regras, estados, combinações, código, exploração, propriedades, modelos, fuzzing ou sistemas legados | [métodos funcionais, estruturais e generativos](references/functional-structural-generative-methods.md) |
+| APIs, integrações, distribuídos, dados, desempenho, segurança, UX, acessibilidade, produção ou IA | [métodos de sistema e especializados](references/system-specialized-methods.md) |
+
+Não execute todos os métodos por padrão. Escolha cada um pela classe de defeito que pode revelar, pelo oracle disponível e pelo custo de obter evidência independente.
 
 ### 4. Preparar dados, ambiente e oracles
 
